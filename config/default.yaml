@@ -1,0 +1,23 @@
+stream:
+  rtsp_url: "rtsp://YOUR_DRONE_IP:PORT/stream"
+  reconnect_delay_sec: 3
+  buffer_size: 1
+
+model:
+  weights: "yolo26n.pt"
+  conf: 0.4
+  iou: 0.5
+  imgsz: 640
+  device: "cpu"
+
+detection:
+  class_whitelist:
+    - bird
+  process_every_n: 2
+  log_dir: "output/detections"
+  save_snapshots: true
+
+display:
+  window_name: "Marine Drone Detection"
+  save_annotated_video: true
+  annotated_video_dir: "output/videos"

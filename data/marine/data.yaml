@@ -1,0 +1,12 @@
+path: data/marine
+train: images/train
+val: images/val
+names:
+  0: fish
+  1: jellyfish
+  2: penguin
+  3: puffin
+  4: shark
+  5: starfish
+  6: stingray
+test: images/test

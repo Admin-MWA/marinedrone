@@ -1,0 +1,55 @@
+After training, you use the saved best.pt weights with main.py. Here's the flow:
+
+1. Find your trained weights
+Look in your run folder for:
+
+runs/detect/runs/detect/marine_yolo26n-5/weights/best.pt
+(Your latest run looks like -5 — check whichever folder finished training.)
+
+Use best.pt, not last.pt — that's the best-performing checkpoint.
+
+2. Point config at that model
+Edit config/marine.yaml:
+
+model:
+  weights: "runs/detect/runs/detect/marine_yolo26n-5/weights/best.pt"
+  device: "0"    # use GPU for faster inference (you have CUDA now)
+Also make sure class_whitelist matches what you trained on:
+
+If you trained on…	Classes in whitelist
+Aquarium (data/marine)
+fish, jellyfish, penguin, puffin, shark, starfish, stingray
+MegaFauna
+ray, shark, turtle
+3. Run detection
+Test with a video file first:
+
+.venv\Scripts\activate
+python main.py --config config/marine.yaml --source path\to\test_video.mp4
+Live drone RTSP stream:
+
+Set stream.rtsp_url in config/marine.yaml
+Run:
+python main.py --config config/marine.yaml
+Press q in the window to quit.
+
+4. What you'll get
+Output	Location
+Live annotated video window
+On screen
+Detection log
+output/detections/YYYYMMDD.jsonl
+Snapshot images when something is detected
+output/detections/snapshots/
+Full annotated recording
+output/videos/annotated_*.mp4
+Quick one-liner (without editing yaml)
+You can't pass weights via CLI today, so either edit marine.yaml or temporarily change config/default.yaml's model.weights. The intended path is config/marine.yaml.
+
+Tuning if detections are weak
+In config/marine.yaml:
+
+Lower model.conf (e.g. 0.25) to catch more, but more false positives
+Raise it (e.g. 0.5) for fewer, stricter detections
+process_every_n: 2 skips every other frame for speed — set to 1 for max accuracy
+Summary: train → grab best.pt → update config/marine.yaml (weights + classes) → python main.py --config config/marine.yaml --source your_video.mp4
